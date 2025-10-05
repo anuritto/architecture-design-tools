@@ -1,0 +1,18 @@
+@startuml
+actor User
+participant "Web App (Frontend)" as FE
+participant "Backend Service" as BE
+database "User DB" as DB
+
+User -> FE: Open login page
+FE -> BE: Request login form
+BE --> FE: Return form
+
+User -> FE: Submit credentials
+FE -> BE: POST /login (user, pass)
+BE -> DB: SELECT * FROM users WHERE name=user
+DB --> BE: user record
+BE -> BE: validate password
+BE --> FE: Auth success (JWT token)
+FE --> User: Redirect to dashboard
+@enduml

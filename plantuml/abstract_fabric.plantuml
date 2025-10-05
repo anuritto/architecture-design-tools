@@ -1,0 +1,59 @@
+@startuml
+' Абстрактная фабрика
+interface GUIFactory {
+  + createButton(): Button
+  + createCheckbox(): Checkbox
+}
+
+' Конкретные фабрики
+class WindowsFactory implements GUIFactory {
+  + createButton(): Button
+  + createCheckbox(): Checkbox
+}
+
+class MacFactory implements GUIFactory {
+  + createButton(): Button
+  + createCheckbox(): Checkbox
+}
+
+' Абстрактные продукты
+interface Button {
+  + render(): void
+}
+
+interface Checkbox {
+  + render(): void
+}
+
+' Конкретные продукты
+class WindowsButton implements Button {
+  + render(): void
+}
+
+class MacButton implements Button {
+  + render(): void
+}
+
+class WindowsCheckbox implements Checkbox {
+  + render(): void
+}
+
+class MacCheckbox implements Checkbox {
+  + render(): void
+}
+
+' Связи
+GUIFactory <|.. WindowsFactory
+GUIFactory <|.. MacFactory
+
+Button <|.. WindowsButton
+Button <|.. MacButton
+
+Checkbox <|.. WindowsCheckbox
+Checkbox <|.. MacCheckbox
+
+WindowsFactory --> Button : creates
+WindowsFactory --> Checkbox : creates
+MacFactory --> Button : creates
+MacFactory --> Checkbox : creates
+@enduml

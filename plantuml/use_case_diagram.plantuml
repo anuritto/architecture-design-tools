@@ -1,0 +1,22 @@
+@startuml
+left to right direction
+actor Customer as C
+actor Admin as A
+actor "Payment System" as PS
+
+rectangle "Online Shop System" {
+  usecase "Register" as UC1
+  usecase "Browse Catalog" as UC2
+  usecase "Place Order" as UC3
+  usecase "Make Payment" as UC4
+  usecase "Add Product" as UC5
+}
+
+C --> UC1
+C --> UC2
+C --> UC3
+UC3 --> UC4 : <<include>>
+PS --> UC4
+
+A --> UC5
+@enduml

@@ -1,0 +1,13 @@
+services:
+  structurizr:
+    image: structurizr/lite:2025.03.28
+    ports:
+      - "8082:8080"
+    volumes:
+      - "./:/usr/local/structurizr"
+    environment:
+      STRUCTURIZR_WORKSPACE_FILENAME: "feature"
+  kroki:
+    image: yuzutech/kroki
+    ports:
+      - "8081:8000"
