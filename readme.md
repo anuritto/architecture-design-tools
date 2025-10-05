@@ -6,7 +6,7 @@
 
 В этом репозитории:
 
-- [plantUML](./plantuml/readme.md)
-- [structurizer](./structurizer/readme.md)
+- [plantUML](./plantuml/)
+- [structurizer](./structurizer/)
 
 Скорее всего этот доклад увидет как минимум еще 1 доработанную версию, а пока только пилот :)
